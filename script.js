@@ -9,12 +9,12 @@
 
 // Array di partenza - NON modificarlo mai direttamente
 let studenti = [
-    { id: 1, nome: "Mario",   cognome: "Rossi",    voto: 8 },
-    { id: 2, nome: "Lucia",   cognome: "Bianchi",  voto: 6 },
-    { id: 3, nome: "Paolo",   cognome: "Verdi",    voto: 9 },
-    { id: 4, nome: "Anna",    cognome: "Neri",     voto: 5 },
-    { id: 5, nome: "Giorgio", cognome: "Ferrari",  voto: 7 },
-    { id: 6, nome: "Sara",    cognome: "Blu",      voto: 4 },
+    { id: 1, nome: "Mario", cognome: "Rossi", voto: 8 },
+    { id: 2, nome: "Lucia", cognome: "Bianchi", voto: 6 },
+    { id: 3, nome: "Paolo", cognome: "Verdi", voto: 9 },
+    { id: 4, nome: "Anna", cognome: "Neri", voto: 5 },
+    { id: 5, nome: "Giorgio", cognome: "Ferrari", voto: 7 },
+    { id: 6, nome: "Sara", cognome: "Blu", voto: 4 },
 ];
 
 
@@ -88,11 +88,12 @@ console.log(`Tutti gli studenti hanno preso la sufficienza? ${studentiSuff}`);
 // Usa reduce per sommare tutti i voti degli studenti
 // Dividi la somma per il numero di studenti per ottenere la media
 // Stampa in console: "Media della classe: X"
-const sommaVoti = studenti.reduce((acc, st)=> {
-    return acc + st.voto;
+const sommaVoti = studenti.reduce((somma, st) => {
+    return somma + st.voto;
 }, 0);
 let media = sommaVoti / studenti.length
 
+console.log(sommaVoti);
 console.log(media);
 
 
@@ -106,8 +107,8 @@ console.log(media);
 // NON modificare l'array originale "studenti"
 // Stampa il nuovo array in console
 const studentiConEsito = studenti.map(p => {
-    
-    return {...p, promosso: p.voto >=6 }
+
+    return { ...p, promosso: p.voto >= 6 }
 })
 
 console.log(studentiConEsito);
@@ -121,8 +122,8 @@ console.log(studentiConEsito);
 // I voti non possono superare 10: usa Math.min(voto + 1, 10) per non andare oltre
 // NON modificare l'array originale "studenti"
 // Stampa il nuovo array in console
-const studentiConBonus = studenti.map(p => {
-    return { ...p, voto: Math.min(p.voto + 1, 10) }
+const studentiConBonus = studenti.map(bonus => {
+    return { ...bonus, voto: Math.min(bonus.voto + 1, 10) }
 })
 
 console.log(studentiConBonus);
@@ -139,11 +140,10 @@ console.log(studentiConBonus);
 // NON modificare l'array originale "studenti"
 // Stampa il nuovo array in console e verifica che solo Anna sia cambiata
 const studentiAggiornati = studenti.map(a => {
-    if(a.id == 4 ){
-    return {...a, voto: 7}
+    if (a.id == 4) {
+        return { ...a, voto: 7 }
     }
     return a
-
 })
 
 console.log(studentiAggiornati);
@@ -156,7 +156,7 @@ console.log(studentiAggiornati);
 // Usa filter per creare un nuovo array "studentiIscritti" senza Sara
 // NON modificare l'array originale "studenti"
 // Stampa il nuovo array in console e verifica che abbia 5 elementi
-const studentiIscritti = studenti.filter(s => s.nome !== "Sara")
+const studentiIscritti = studenti.filter(s => s.id !== 6)
 
 console.log(studentiIscritti);
 
@@ -187,9 +187,9 @@ console.log(registroPromossi, `Sono stati promossi in: ${registroPromossi.length
 
 const reportEccellenti = studenti.filter(e => {
     return e.voto >= 7;
-    }).map(p => {
-        return `${p.nome} ${p.cognome} (${p.voto})`
-    })
+}).map(p => {
+    return `${p.nome} ${p.cognome} (${p.voto})`
+})
 
 console.log(reportEccellenti)
 
